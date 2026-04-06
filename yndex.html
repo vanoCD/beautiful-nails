@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Beautiful&Nails | Студия маникюра</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef6f2;
+            color: #2a1f1c;
+            scroll-behavior: smooth;
+        }
+
+        /* header */
+        .header {
+            background: rgba(255, 248, 245, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ffe0d6;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #bc6f5a, #a34d38);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #bc7f6b;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .contacts-header {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #fff5f1;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #5f3d32;
+            font-weight: 500;
+        }
+
+        .contact-item i {
+            color: #c47a62;
+            font-size: 1rem;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            background: #fff2ef;
+            padding: 10px 14px;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+            margin-left: 8px;
+        }
+
+        .cart-icon i {
+            font-size: 1.4rem;
+            color: #b45a48;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #e07c5c;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* hero с красивым фоном (ногти, розовый оттенок) */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 3.5rem 1rem 3rem;
+            background: linear-gradient(135deg, rgba(255, 235, 225, 0.85), rgba(255, 220, 205, 0.8)), 
+                        url('https://images.pexels.com/photos/3997345/pexels-photo-3997345.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            background-blend-mode: overlay;
+            color: #3f2a22;
+            border-bottom: 1px solid #ffded2;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 40%, rgba(255,225,210,0.3), rgba(253, 235, 225, 0.5));
+            pointer-events: none;
+        }
+        .hero h2 {
+            position: relative;
+            font-size: 2.6rem;
+            font-family: 'Playfair Display', serif;
+            color: #462a21;
+            text-shadow: 2px 2px 12px rgba(255,240,230,0.8);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+        .hero p {
+            position: relative;
+            color: #5b3b30;
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto;
+            background: rgba(255, 248, 242, 0.6);
+            backdrop-filter: blur(3px);
+            display: inline-block;
+            padding: 0.4rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 2rem;
+            color: #492f27;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #e9b6a6;
+            margin: 0.6rem auto 0;
+            border-radius: 4px;
+        }
+
+        /* services grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03), 0 5px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #fff0ea;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px rgba(180, 90, 72, 0.08);
+            border-color: #ffe0d6;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: #d17b61;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d2327;
+        }
+        .service-desc {
+            color: #8a6b60;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin: 0.5rem 0 1rem;
+            min-height: 60px;
+        }
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #c26d52;
+            margin: 0.75rem 0;
+        }
+        .price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #b4826e;
+        }
+        .btn-add {
+            background: #f2e2dc;
+            border: none;
+            width: 100%;
+            padding: 12px 0;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #9f5e4a;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-add:hover {
+            background: #e5cdc4;
+            color: #7a4636;
+        }
+
+        /* modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #fffef7;
+            width: 90%;
+            max-width: 550px;
+            max-height: 85vh;
+            border-radius: 32px;
+            overflow-y: auto;
+            padding: 1.8rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            animation: fadeUp 0.25s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f3dfd8;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+        .modal-header h3 {
+            font-size: 1.6rem;
+            font-family: 'Playfair Display', serif;
+            color: #492f27;
+        }
+        .close-modal {
+            font-size: 1.7rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #b87a6a;
+        }
+        .cart-items-list {
+            max-height: 320px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0e0da;
+            flex-wrap: wrap;
+        }
+        .cart-item-info { flex: 2; }
+        .cart-item-title { font-weight: 600; font-size: 0.95rem; }
+        .cart-item-price { font-size: 0.85rem; color: #c26d52; }
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .cart-item-controls button {
+            background: #f5e6e1;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #9f5e4a;
+        }
+        .cart-item-qty { font-weight: 500; min-width: 28px; text-align: center; }
+        .cart-item-total { font-weight: 700; min-width: 70px; text-align: right; color: #3f2c26; }
+        .remove-item { background: none; border: none; color: #cc8b74; font-size: 1rem; cursor: pointer; margin-left: 8px; }
+        .cart-summary {
+            background: #fef2ee;
+            padding: 1rem;
+            border-radius: 24px;
+            margin: 1rem 0;
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .form-group { margin-bottom: 12px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 60px;
+            border: 1px solid #f0dbd3;
+            background: white;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+        .form-group textarea { border-radius: 24px; resize: vertical; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #d28d74; }
+        .cart-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        /* кнопка MAX (замена WhatsApp) */
+        .btn-max {
+            background: #6c4b8c;
+            color: white;
+            border: none;
+            padding: 12px 0;
+            border-radius: 60px;
+            font-weight: 600;
+            flex: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .btn-max:hover {
+            background: #533c6e;
+            transform: scale(0.98);
+        }
+        .btn-clear {
+            background: #e9dbd5;
+            border: none;
+            padding: 12px 0;
+            border-radius: 60px;
+            font-weight: 500;
+            flex: 1;
+            cursor: pointer;
+        }
+        .empty-cart { text-align: center; padding: 2rem; color: #b6846e; }
+
+        /* footer контакты новый адрес + график */
+        .footer {
+            background: #f7eae5;
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        .footer-contact {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff6f2;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .footer-contact i {
+            font-size: 1.2rem;
+            color: #c47a62;
+        }
+        .footer-contact a, .footer-contact span {
+            text-decoration: none;
+            color: #5f3d32;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .footer-contact a:hover { color: #a8563e; }
+        .work-hours {
+            background: #fff1eb;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.8rem;
+        }
+        .copyright {
+            font-size: 0.8rem;
+            color: #9b6f5e;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 780px) {
+            .header { flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+            .contacts-header { justify-content: center; }
+            .cart-icon { margin-left: 0; }
+            .footer-content { flex-direction: column; align-items: center; gap: 1rem; }
+            .hero h2 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <h1>Beautiful&Nails</h1>
+        <p>эстетика маникюра премиум-класса</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="contacts-header">
+            <div class="contact-item"><i class="fas fa-phone-alt"></i> <span>+7 (999)-929-75-90</span></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> <span>ivanovamarianna876@gmail.com</span></div>
+        </div>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</header>
+
+<!-- НОВЫЙ БЛОК: ФОТО НОГТЕЙ + СЛОГАН изменённый -->
+<section class="hero">
+    <h2>Всё будет быстро и качественно</h2>
+    <p>Премиальный сервис, стойкое покрытие, авторский дизайн</p>
+</section>
+
+<div class="container">
+    <h2 class="section-title">Наши услуги</h2>
+    <div class="services-grid" id="servicesGrid"></div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-contact"><i class="fas fa-phone-alt"></i> <a href="tel:+79999297590">+7 (999)-929-75-90</a></div>
+        <div class="footer-contact"><i class="fas fa-envelope"></i> <a href="mailto:ivanovamarianna876@gmail.com">ivanovamarianna876@gmail.com</a></div>
+        <div class="footer-contact"><i class="fas fa-map-marker-alt"></i> <span>Литературный бул., 7, Мисайлово, Московская обл.</span></div>
+    </div>
+    <div class="work-hours">
+        <i class="far fa-clock"></i> Рабочий день: 12:00 – 20:00 (ежедневно)
+    </div>
+    <div class="copyright">
+        <i class="fas fa-heart" style="color: #d48f77;"></i> Beautiful&Nails — Ваш безупречный маникюр | С любовью к деталям
+    </div>
+</footer>
+
+<!-- Modal корзины -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-shopping-bag"></i> Ваша корзина</h3>
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <div id="cartItemsContainer" class="cart-items-list">
+            <div class="empty-cart">Корзина пуста. Добавьте услуги ☁️</div>
+        </div>
+        <div id="cartSummary" class="cart-summary">Итого: 0 ₽</div>
+        <div class="form-group">
+            <input type="text" id="clientName" placeholder="Ваше имя *" value="">
+        </div>
+        <div class="form-group">
+            <input type="tel" id="clientPhone" placeholder="Телефон для связи *" value="">
+        </div>
+        <div class="form-group">
+            <textarea id="clientComment" rows="2" placeholder="Пожелания / дата и время / удобный способ связи..."></textarea>
+        </div>
+        <div class="cart-actions">
+            <!-- ЗАМЕНА НА MAX мессенджер -->
+            <button class="btn-max" id="sendMaxBtn"><i class="fab fa-rocketchat"></i> Отправить в MAX</button>
+            <button class="btn-clear" id="clearCartBtn"><i class="fas fa-trash-alt"></i> Очистить</button>
+        </div>
+        <p style="font-size: 0.7rem; text-align: center; margin-top: 12px; color:#aa7c6a;">После нажатия откроется окно MAX — отправьте заказ мастеру</p>
+    </div>
+</div>
+
+<script>
+    // ТОЧНЫЙ ПРАЙС ИЗ ФОТО (маникюр без покрытия 400, укрепление 1200, наращивание 2000, коррекция 1300, снятие +покрытие 100, снятие без 200, дизайн 300)
+    const SERVICES = [
+        { id: 1, name: "Маникюр без покрытия", description: "Классический/аппаратный маникюр, уход за кутикулой, придание формы", price: 400, icon: "fas fa-hand-sparkles" },
+        { id: 2, name: "Маникюр с укреплением", description: "Маникюр + покрытие гель-лак + укрепление гелем", price: 1200, icon: "fas fa-gem" },
+        { id: 3, name: "Наращивание", description: "Маникюр + наращивание длины гелем + покрытие гель-лак", price: 2000, icon: "fas fa-crown" },
+        { id: 4, name: "Коррекция наращивания", description: "Маникюр + коррекция гелем + покрытие гель-лак", price: 1300, icon: "fas fa-sync-alt" },
+        { id: 5, name: "Снятие чужой работы + покрытие", description: "Снятие чужого гель-лака + новое покрытие гель-лак", price: 100, icon: "fas fa-eraser" },
+        { id: 6, name: "Снятие без покрытия", description: "Снятие гель-лака без последующего покрытия", price: 200, icon: "fas fa-hand-peace" },
+        { id: 7, name: "Дизайн", description: "Френч, кошачий глаз, наклейки, стразы, слайдеры", price: 300, icon: "fas fa-palette" }
+    ];
+
+    let cart = [];
+
+    function loadCart() {
+        const saved = localStorage.getItem("beautiful_nails_cart_max");
+        if (saved) { try { cart = JSON.parse(saved); } catch(e) { cart = []; } }
+        renderCartModal();
+        updateCartIcon();
+    }
+    function saveCart() { localStorage.setItem("beautiful_nails_cart_max", JSON.stringify(cart)); }
+
+    function addToCart(serviceId) {
+        const service = SERVICES.find(s => s.id === serviceId);
+        if (!service) return;
+        const existing = cart.find(item => item.id === serviceId);
+        if (existing) existing.quantity += 1;
+        else cart.push({ id: service.id, name: service.name, price: service.price, quantity: 1 });
+        saveCart();
+        renderCartModal();
+        updateCartIcon();
+        showToast(`✓ ${service.name} добавлена`);
+    }
+
+    function removeFromCart(itemId) {
+        cart = cart.filter(item => item.id !== itemId);
+        saveCart();
+        renderCartModal();
+        updateCartIcon();
+    }
+
+    function updateQuantity(itemId, delta) {
+        const idx = cart.findIndex(i => i.id === itemId);
+        if (idx !== -1) {
+            const newQty = cart[idx].quantity + delta;
+            if (newQty <= 0) removeFromCart(itemId);
+            else { cart[idx].quantity = newQty; saveCart(); renderCartModal(); updateCartIcon(); }
+        }
+    }
+
+    function clearCart() {
+        if (cart.length && confirm("Очистить корзину?")) { cart = []; saveCart(); renderCartModal(); updateCartIcon(); }
+    }
+
+    function getTotalSum() { return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0); }
+
+    function updateCartIcon() {
+        const totalItems = cart.reduce((acc, i) => acc + i.quantity, 0);
+        const countSpan = document.getElementById("cartCount");
+        if (countSpan) countSpan.innerText = totalItems;
+    }
+
+    function renderCartModal() {
+        const container = document.getElementById("cartItemsContainer");
+        const summarySpan = document.getElementById("cartSummary");
+        if (!container) return;
+        if (cart.length === 0) {
+            container.innerHTML = `<div class="empty-cart"><i class="fas fa-folder-open"></i> Корзина пуста. Добавьте услуги ✨</div>`;
+            if (summarySpan) summarySpan.innerText = `Итого: 0 ₽`;
+            return;
+        }
+        let html = ``;
+        cart.forEach(item => {
+            const totalPrice = item.price * item.quantity;
+            html += `<div class="cart-item" data-id="${item.id}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${escapeHtml(item.name)}</div>
+                            <div class="cart-item-price">${item.price} ₽ / шт.</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-minus" data-id="${item.id}">-</button>
+                            <span class="cart-item-qty">${item.quantity}</span>
+                            <button class="qty-plus" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash-can"></i></button>
+                        </div>
+                        <div class="cart-item-total">${totalPrice} ₽</div>
+                    </div>`;
+        });
+        container.innerHTML = html;
+        if (summarySpan) summarySpan.innerText = `Итого: ${getTotalSum()} ₽`;
+
+        document.querySelectorAll('.qty-minus').forEach(btn => {
+            btn.addEventListener('click', (e) => { const id = parseInt(btn.getAttribute('data-id')); updateQuantity(id, -1); });
+        });
+        document.querySelectorAll('.qty-plus').forEach(btn => {
+            btn.addEventListener('click', (e) => { const id = parseInt(btn.getAttribute('data-id')); updateQuantity(id, 1); });
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => { const id = parseInt(btn.getAttribute('data-id')); removeFromCart(id); });
+        });
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    let toastTimeout;
+    function showToast(msg) {
+        let toast = document.getElementById('dynamicToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'dynamicToast';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '20px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = '#6c4b8c';
+            toast.style.color = 'white';
+            toast.style.padding = '10px 20px';
+            toast.style.borderRadius = '40px';
+            toast.style.fontSize = '0.9rem';
+            toast.style.zIndex = '1100';
+            toast.style.fontWeight = '500';
+            document.body.appendChild(toast);
+        }
+        toast.innerText = msg;
+        toast.style.opacity = '1';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+    }
+
+    // Функция для формирования заказа в MAX (имитация deep-link или схема)
+    function buildMaxOrderMessage() {
+        if (cart.length === 0) { alert("Корзина пуста. Добавьте услуги."); return null; }
+        const name = document.getElementById("clientName")?.value.trim() || "Не указано";
+        const phone = document.getElementById("clientPhone")?.value.trim() || "Не указан";
+        const comment = document.getElementById("clientComment")?.value.trim() || "—";
+        let servicesText = "";
+        cart.forEach(item => { servicesText += `▸ ${item.name} ×${item.quantity} = ${item.price * item.quantity} ₽\n`; });
+        const totalSum = getTotalSum();
+        return `🛍 *ЗАКАЗ В Beautiful&Nails (MAX)* 🛍\n\n┌─── ✦ УСЛУГИ ✦ ───┐\n${servicesText}└─────────────────┘\n💰 *ИТОГО:* ${totalSum} ₽\n\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n💬 Комментарий: ${comment}\n\n🌸 Жду вас в студии! Для подтверждения записи ответьте в MAX.`;
+    }
+
+    // Функция отправки через MAX (используем схему max:// или универсальную ссылку, но для имитации создаём уведомление и копирование в буфер)
+    // Так как MAX — это гипотетическое приложение, сделаем удобный механизм: скопируем сообщение и откроем приложение MAX по схеме max://
+    // Также добавим кнопку, которая срабатывает как псевдо-отправка. Для реальной интеграции можно заменить на deeplink.
+    function sendViaMaxMessenger() {
+        if (cart.length === 0) { alert("Добавьте услуги в корзину."); return; }
+        const nameField = document.getElementById("clientName");
+        const phoneField = document.getElementById("clientPhone");
+        if (!nameField.value.trim()) { alert("Укажите ваше имя 💅"); nameField.focus(); return; }
+        if (!phoneField.value.trim()) { alert("Введите номер телефона для связи 📱"); phoneField.focus(); return; }
+        
+        const messageText = buildMaxOrderMessage();
+        if (!messageText) return;
+        
+        // Пытаемся открыть приложение MAX (используем схему max://) и передать текст через параметр (гипотетически)
+        // В реальности разработчики MAX предоставляют свою схему, сейчас используем универсальный способ: копирование + открытие MAX.
+        // Для лучшего UX: копируем сообщение и открываем магазин приложений или MAX, если установлен.
+        navigator.clipboard.writeText(messageText).then(() => {
+            showToast("✅ Текст заказа скопирован! Откройте MAX и вставьте сообщение мастеру.");
+        }).catch(() => { alert("Не удалось скопировать, но вы можете отправить вручную"); });
+        
+        // Пытаемся открыть MAX по deep link (используем max:// как пример, если приложение установлено)
+        const maxDeepLink = "max://";  // базовая схема, при наличии MAX откроется
+        window.location.href = maxDeepLink;
+        setTimeout(() => {
+            // Если не открылось, предложим пользователю написать вручную
+            alert("Если MAX не открылся, вставьте скопированное сообщение в диалог с мастером. Спасибо за заказ!");
+        }, 800);
+    }
+
+    function renderServices() {
+        const grid = document.getElementById("servicesGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        SERVICES.forEach(service => {
+            const card = document.createElement("div");
+            card.className = "service-card";
+            card.innerHTML = `
+                <div class="service-icon"><i class="${service.icon}"></i></div>
+                <h3>${escapeHtml(service.name)}</h3>
+                <div class="service-desc">${escapeHtml(service.description)}</div>
+                <div class="price">${service.price} <small>₽</small></div>
+                <button class="btn-add" data-id="${service.id}"><i class="fas fa-cart-plus"></i> В корзину</button>
+            `;
+            const btn = card.querySelector(".btn-add");
+            btn.addEventListener("click", (e) => { e.preventDefault(); addToCart(service.id); });
+            grid.appendChild(card);
+        });
+    }
+
+    // Modal logic
+    const modal = document.getElementById("cartModal");
+    const cartIconBtn = document.getElementById("cartIcon");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    function openModal() { if(modal) modal.style.display = "flex"; renderCartModal(); }
+    function closeModal() { if(modal) modal.style.display = "none"; }
+    if(cartIconBtn) cartIconBtn.addEventListener("click", openModal);
+    if(closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+    window.addEventListener("click", (e) => { if(e.target === modal) closeModal(); });
+
+    const sendMaxBtn = document.getElementById("sendMaxBtn");
+    const clearBtn = document.getElementById("clearCartBtn");
+    if(sendMaxBtn) sendMaxBtn.addEventListener("click", sendViaMaxMessenger);
+    if(clearBtn) clearBtn.addEventListener("click", clearCart);
+
+    renderServices();
+    loadCart();
+</script>
+</body>
+</html>
